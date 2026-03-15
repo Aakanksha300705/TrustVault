@@ -1,0 +1,15 @@
+node_modules
+.env
+.env.*
+dist
+build
+coverage
+.DS_Store
+*.log
+server/src/scripts/devCredentials.txt
+server/src/uploads/reports/
+server/src/uploads/exports/
+server/src/uploads/letters/
+src/uploads/reports/
+src/uploads/exports/
+src/uploads/letters/

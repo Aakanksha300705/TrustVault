@@ -1,0 +1,173 @@
+@import './styles/components.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  --bg-primary: #0a0f1e;
+  --bg-secondary: #0d1529;
+  --bg-card: #111827;
+  --bg-card-hover: #1a2234;
+  --border: #1e2d45;
+  --border-bright: #2a3f5f;
+  --accent-primary: #2563eb;
+  --accent-secondary: #3b82f6;
+  --accent-light: #60a5fa;
+  --gradient-main: linear-gradient(135deg, #1d4ed8, #3b82f6);
+  --gradient-button: linear-gradient(135deg, #2563eb, #60a5fa);
+  --gradient-danger: linear-gradient(135deg, #dc2626, #ef4444);
+  --gradient-success: linear-gradient(135deg, #059669, #10b981);
+  --gradient-warning: linear-gradient(135deg, #d97706, #f59e0b);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-blue: 0 4px 12px rgba(37,99,235,0.3);
+  --transition: 0.2s ease;
+}
+
+body.classic-theme {
+  --bg-primary: #0a0f1e;
+  --bg-secondary: #0d1529;
+  --bg-card: #111827;
+  --bg-card-hover: #1a2234;
+  --border: #1e2d45;
+  --border-bright: #2a3f5f;
+  --accent-primary: #2563eb;
+  --accent-secondary: #3b82f6;
+  --accent-light: #60a5fa;
+  --gradient-main: linear-gradient(135deg, #1d4ed8, #3b82f6);
+  --gradient-button: linear-gradient(135deg, #2563eb, #60a5fa);
+  --gradient-danger: linear-gradient(135deg, #dc2626, #ef4444);
+  --gradient-success: linear-gradient(135deg, #059669, #10b981);
+  --gradient-warning: linear-gradient(135deg, #d97706, #f59e0b);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+}
+
+body.trustvault-theme {
+  --bg-primary: #070a16;
+  --bg-secondary: #101a2e;
+  --bg-card: #121b30;
+  --bg-card-hover: #1b2742;
+  --border: #273656;
+  --border-bright: #3b4f7b;
+  --accent-primary: #7c3aed;
+  --accent-secondary: #0ea5e9;
+  --accent-light: #22d3ee;
+  --gradient-main: linear-gradient(135deg, #6d28d9, #0ea5e9);
+  --gradient-button: linear-gradient(135deg, #7c3aed, #06b6d4);
+  --gradient-danger: linear-gradient(135deg, #dc2626, #f87171);
+  --gradient-success: linear-gradient(135deg, #059669, #34d399);
+  --gradient-warning: linear-gradient(135deg, #d97706, #fbbf24);
+  --text-primary: #eef2ff;
+  --text-secondary: #a5b4fc;
+  --text-muted: #64748b;
+}
+
+body {
+  @apply antialiased;
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  background-image: radial-gradient(circle at 8% 10%, rgba(37,99,235,0.14), transparent 24%), radial-gradient(circle at 92% 8%, rgba(59,130,246,0.1), transparent 24%);
+  background-attachment: fixed;
+}
+
+body.trustvault-theme {
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(124,58,237,0.2), transparent 30%),
+    radial-gradient(circle at 84% 12%, rgba(14,165,233,0.18), transparent 32%),
+    radial-gradient(circle at 55% 105%, rgba(34,211,238,0.14), transparent 28%);
+}
+
+#root {
+  @apply min-h-screen;
+}
+
+h1 { font-size: 28px; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #1e2d45 #0a0f1e;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition: 0.2s ease;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(96,165,250,0.9);
+  outline-offset: 2px;
+}
+
+a:hover {
+  color: #dbeafe;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #1e2d45;
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0a0f1e;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+.Toastify__toast {
+  background: #111827;
+  border-radius: 10px;
+  color: #f1f5f9;
+  padding: 12px 16px;
+}
+
+.Toastify__toast--success { border-left: 3px solid #10b981; }
+.Toastify__toast--error { border-left: 3px solid #ef4444; }
+.Toastify__toast--warning { border-left: 3px solid #f59e0b; }
+.Toastify__toast--info { border-left: 3px solid #3b82f6; }
+
+.page-enter {
+  animation: dsPageFadeIn 0.3s ease;
+}
+
+@keyframes dsPageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.aurora-sweep {
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+}
